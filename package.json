@@ -1,0 +1,22 @@
+{
+  "name": "flying-fist-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/apply-config.mjs",
+    "predev": "npm run sync",
+    "dev": "wrangler dev",
+    "predeploy": "npm run sync",
+    "deploy": "wrangler deploy",
+    "deploy:dry-run": "npm run sync && wrangler deploy --dry-run",
+    "cf-typegen": "wrangler types",
+    "typecheck": "tsc --noEmit",
+    "pretest": "npm run sync",
+    "test": "node --test test/worker.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0",
+    "wrangler": "^4.14.0"
+  }
+}
