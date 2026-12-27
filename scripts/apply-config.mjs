@@ -7,6 +7,7 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, "..");
 const CONFIG_PATH = path.join(ROOT_DIR, "site.config.json");
 const PUBLIC_DIR = path.join(ROOT_DIR, "public");
+const GAMES_DIR = path.join(PUBLIC_DIR, "games");
 
 const VALID_STATUSES = new Set(["live", "coming_soon", "hidden"]);
 const PLACEHOLDER_APPLE_ID = "id0000000000";
@@ -48,39 +49,57 @@ export function loadAndNormalizeConfig(configPath = CONFIG_PATH) {
 
   config.siteUrl = String(config.siteUrl).replace(/\/+$/, "");
 
-  const stores = config.stores ?? {};
-  if (stores.appStore && typeof stores.appStore.appleAppId === "string") {
-    const digits = stores.appStore.appleAppId.trim().replace(/^id/i, "");
-    if (digits) {
-      if (!/^\d+$/.test(digits)) {
-        throw new Error(`Invalid appStore.appleAppId "${stores.appStore.appleAppId}" — expected digits only.`);
-      }
-      stores.appStore.url = `https://apps.apple.com/app/dribble-master/id${digits}`;
-    }
+  if (!config.games || typeof config.games !== "object" || Object.keys(config.games).length === 0) {
+    throw new Error("site.config.json must define a non-empty games object.");
+  }
+  if (!config.featuredGame || !config.games[config.featuredGame]) {
+    throw new Error(
+      `site.config.json featuredGame "${config.featuredGame}" does not match a key in games.`
+    );
   }
 
-  for (const [key, store] of Object.entries(stores)) {
-    if (!VALID_STATUSES.has(store.status)) {
-      throw new Error(
-        `Invalid status "${store.status}" for stores.${key}. Expected one of: live, coming_soon, hidden.`
-      );
+  for (const [slug, game] of Object.entries(config.games)) {
+    const stores = game.stores ?? {};
+    if (stores.appStore && typeof stores.appStore.appleAppId === "string") {
+      const digits = stores.appStore.appleAppId.trim().replace(/^id/i, "");
+      if (digits) {
+        if (!/^\d+$/.test(digits)) {
+          throw new Error(
+            `Invalid games.${slug}.stores.appStore.appleAppId "${stores.appStore.appleAppId}" — expected digits only.`
+          );
+        }
+        stores.appStore.url = `https://apps.apple.com/app/${slug}/id${digits}`;
+      }
     }
-    if (store.status === "live" && !isValidLiveUrl(store.url)) {
-      throw new Error(
-        `stores.${key} is marked "live" but has an invalid or placeholder URL: "${store.url}".`
-      );
+
+    for (const [key, store] of Object.entries(stores)) {
+      if (!VALID_STATUSES.has(store.status)) {
+        throw new Error(
+          `Invalid status "${store.status}" for games.${slug}.stores.${key}. Expected one of: live, coming_soon, hidden.`
+        );
+      }
+      if (store.status === "live" && !isValidLiveUrl(store.url)) {
+        throw new Error(
+          `games.${slug}.stores.${key} is marked "live" but has an invalid or placeholder URL: "${store.url}".`
+        );
+      }
     }
   }
 
   return config;
 }
 
-export function renderStoreBadgesHtml(config) {
+export function renderStoreBadgesHtml(storesOrGame) {
+  const stores =
+    storesOrGame && typeof storesOrGame === "object" && "stores" in storesOrGame
+      ? storesOrGame.stores ?? {}
+      : storesOrGame ?? {};
+
   const order = ["appStore", "googlePlay", "itchIo", "webDemo"];
   const lines = [];
 
   for (const key of order) {
-    const store = config.stores?.[key];
+    const store = stores[key];
     if (!store || store.status === "hidden") continue;
 
     const icon = STORE_ICONS[key] ?? "";
@@ -101,7 +120,7 @@ export function renderStoreBadgesHtml(config) {
       );
     } else {
       lines.push(
-        `<div class="store-badge is-coming-soon" aria-disabled="true" title="${label} — Coming Soon">` +
+        `<div class="store-badge is-coming-soon" aria-disabled="true" title="${label} (Coming Soon)">` +
           `<span class="store-badge-pill">Coming Soon</span>` +
           `${icon}` +
           `<span class="store-badge-text">` +
@@ -116,16 +135,43 @@ export function renderStoreBadgesHtml(config) {
   return lines.join("\n              ");
 }
 
+function discoverGamePages() {
+  if (!fs.existsSync(GAMES_DIR)) return [];
+  return fs
+    .readdirSync(GAMES_DIR)
+    .filter((file) => file.endsWith(".html"))
+    .sort()
+    .map((file) => {
+      const slug = file.replace(/\.html$/i, "");
+      return [path.join("games", file), `/games/${slug}`];
+    });
+}
+
 function updateHtmlFile(filePath, config, canonicalPath) {
   if (!fs.existsSync(filePath)) return false;
   let html = fs.readFileSync(filePath, "utf8");
   const original = html;
 
-  const badgeHtml = renderStoreBadgesHtml(config);
+  // Replace per-game store badge blocks: <!-- STORE_BADGES:<slug>:START -->...<!-- STORE_BADGES:<slug>:END -->
   html = html.replace(
-    /<!-- STORE_BADGES:START -->[\s\S]*?<!-- STORE_BADGES:END -->/g,
-    `<!-- STORE_BADGES:START -->\n              ${badgeHtml}\n              <!-- STORE_BADGES:END -->`
+    /<!-- STORE_BADGES:([a-z0-9-]+):START -->[\s\S]*?<!-- STORE_BADGES:\1:END -->/g,
+    (match, slug) => {
+      const game = config.games[slug];
+      if (!game) return match;
+      const badgeHtml = renderStoreBadgesHtml(game);
+      return `<!-- STORE_BADGES:${slug}:START -->\n              ${badgeHtml}\n              <!-- STORE_BADGES:${slug}:END -->`;
+    }
   );
+
+  // Legacy fallback marker renders featured game
+  const featuredGame = config.games[config.featuredGame];
+  if (featuredGame) {
+    const featuredBadgeHtml = renderStoreBadgesHtml(featuredGame);
+    html = html.replace(
+      /<!-- STORE_BADGES:START -->[\s\S]*?<!-- STORE_BADGES:END -->/g,
+      `<!-- STORE_BADGES:START -->\n              ${featuredBadgeHtml}\n              <!-- STORE_BADGES:END -->`
+    );
+  }
 
   const canonicalUrl = `${config.siteUrl}${canonicalPath}`;
   html = html.replace(
@@ -137,11 +183,13 @@ function updateHtmlFile(filePath, config, canonicalPath) {
     `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`
   );
 
-  // Sync [data-site-domain] and [data-support-email] elements
+  // Sync [data-site-domain] text
   html = html.replace(
     /(<[^>]*data-site-domain[^>]*>)[^<]*(<\/[^>]+>)/g,
     `$1${escapeHtml(config.domain)}$2`
   );
+
+  // Sync [data-support-email] text and mailto href (only for elements whose label IS the email)
   html = html.replace(
     /(<[^>]*data-support-email[^>]*>)[^<]*(<\/[^>]+>)/g,
     `$1${escapeHtml(config.supportEmail)}$2`
@@ -150,13 +198,34 @@ function updateHtmlFile(filePath, config, canonicalPath) {
     /(<a\b[^>]*data-support-email[^>]*href=")mailto:[^"?]*([^"]*")/g,
     `$1mailto:${escapeHtml(config.supportEmail)}$2`
   );
+
+  // Sync [data-support-mailto] href ONLY — preserve custom button text!
   html = html.replace(
-    /(<a\b[^>]*data-smart-link[^>]*href=")[^"]*(")/g,
-    `$1${escapeHtml(config.siteUrl)}/get$2`
+    /(<a\b[^>]*data-support-mailto[^>]*href=")mailto:[^"?]*([^"]*")/g,
+    `$1mailto:${escapeHtml(config.supportEmail)}$2`
+  );
+
+  // Sync smart links (supports optional slug value: data-smart-link="dribble-master")
+  html = html.replace(
+    /(<a\b[^>]*data-smart-link(?:="([^"]*)")?[^>]*href=")[^"]*(")/g,
+    (_m, prefix, slug, suffix) => {
+      const targetSlug = slug && config.games[slug] ? slug : config.featuredGame;
+      return `${prefix}${escapeHtml(config.siteUrl)}/get/${encodeURIComponent(targetSlug)}${suffix}`;
+    }
   );
   html = html.replace(
-    /(<[^>]*data-smart-link-label[^>]*>)[^<]*(<\/[^>]+>)/g,
-    `$1${escapeHtml(config.domain)}/get$2`
+    /(<[^>]*data-smart-link-label(?:="([^"]*)")?[^>]*>)[^<]*(<\/[^>]+>)/g,
+    (_m, openTag, slug, closeTag) => {
+      const targetSlug = slug && config.games[slug] ? slug : config.featuredGame;
+      return `${openTag}${escapeHtml(config.domain)}/get/${escapeHtml(targetSlug)}${closeTag}`;
+    }
+  );
+  html = html.replace(
+    /(<[^>]*data-smart-copy(?:="([^"]*)")?[^>]*data-copy-text=")[^"]*(")/g,
+    (_m, prefix, slug, suffix) => {
+      const targetSlug = slug && config.games[slug] ? slug : config.featuredGame;
+      return `${prefix}${escapeHtml(config.siteUrl)}/get/${encodeURIComponent(targetSlug)}${suffix}`;
+    }
   );
 
   if (html !== original) {
@@ -168,6 +237,7 @@ function updateHtmlFile(filePath, config, canonicalPath) {
 
 export function applyConfig() {
   const config = loadAndNormalizeConfig(CONFIG_PATH);
+  const gamePages = discoverGamePages();
 
   // 1. Write browser-accessible site-config.js
   const assetsDir = path.join(PUBLIC_DIR, "assets");
@@ -181,8 +251,14 @@ export function applyConfig() {
   const robots = `User-agent: *\nAllow: /\n\nSitemap: ${config.siteUrl}/sitemap.xml\n`;
   fs.writeFileSync(path.join(PUBLIC_DIR, "robots.txt"), robots, "utf8");
 
-  // 3. Write sitemap.xml
-  const sitemapRoutes = ["/", "/privacy", "/support", "/press"];
+  // 3. Write sitemap.xml (auto-includes all /games/*.html)
+  const sitemapRoutes = [
+    "/",
+    ...gamePages.map(([, canonicalPath]) => canonicalPath),
+    "/press",
+    "/support",
+    "/privacy",
+  ];
   const sitemap =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
@@ -195,6 +271,7 @@ export function applyConfig() {
   // 4. Sync HTML pages
   const pages = [
     ["index.html", "/"],
+    ...gamePages,
     ["privacy.html", "/privacy"],
     ["support.html", "/support"],
     ["press.html", "/press"],
@@ -212,6 +289,8 @@ export function applyConfig() {
       message: "site_config_synced",
       domain: config.domain,
       supportEmail: config.supportEmail,
+      featuredGame: config.featuredGame,
+      gamesCount: Object.keys(config.games).length,
       htmlUpdated: updatedCount,
     })
   );

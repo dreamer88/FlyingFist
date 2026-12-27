@@ -3,17 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Flying Fist Games — Dribble Master</title>
-  <meta name="description" content="Dribble Master by Flying Fist Games is a fast-paced 3D street basketball infinite runner built with Godot 4.7 and Jolt Physics 3D. Coming soon to Google Play and the App Store." />
+  <title>Flying Fist Games | Independent Game Studio</title>
+  <meta name="description" content="Flying Fist Games is an independent game studio creating handcrafted titles for mobile and PC that punch above their weight. Explore Dribble Master and upcoming releases." />
   <link rel="canonical" href="https://flyingfistgames.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Flying Fist Games" />
-  <meta property="og:title" content="Dribble Master — Flying Fist Games" />
-  <meta property="og:description" content="Dribble through 9 themed street courts, drain curbside hoops to ignite ON FIRE streaks, unlock 7 distinct basketballs, and climb global leaderboards." />
+  <meta property="og:title" content="Flying Fist Games | Independent Game Studio" />
+  <meta property="og:description" content="Handcrafted games for mobile and PC, built around focused design, responsive play, and player-first principles." />
   <meta property="og:url" content="https://flyingfistgames.com/" />
-  <meta property="og:image" content="https://flyingfistgames.com/assets/images/dribble-master-key-art.png" />
+  <meta property="og:image" content="https://flyingfistgames.com/assets/images/flying-fist-logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#090e1a" />
+  <meta name="theme-color" content="#060911" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" />
   <link rel="icon" type="image/png" href="/assets/images/flying-fist-monogram-transparent.png" />
   <link rel="apple-touch-icon" href="/assets/images/flying-fist-monogram.png" />
   <link rel="stylesheet" href="/assets/styles.css" />
@@ -29,7 +32,7 @@
       <nav aria-label="Primary">
         <ul class="nav-links" id="primary-nav">
           <li><a href="/" aria-current="page">Home</a></li>
-          <li><a href="/#features">Features</a></li>
+          <li><a href="/#games">Games</a></li>
           <li><a href="/press">Press Kit</a></li>
           <li><a href="/support">Support</a></li>
           <li><a href="/privacy">Privacy</a></li>
@@ -39,161 +42,117 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container hero-grid">
+    <section class="studio-hero">
+      <div class="container studio-hero-grid">
         <div>
           <div class="eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span>Dribble Master &middot; v1.0.0</span>
+            <span>Independent Game Studio</span>
           </div>
-          <img class="hero-title-logo" src="/assets/images/dribble-master-title-logo.png" alt="Dribble Master" width="1198" height="350" />
-          <h1>Rule the Blacktop. <span class="text-gradient">Ignite the Streak.</span></h1>
+          <h1>Handcrafted Games, <span class="text-gradient">Punching Above Their Weight.</span></h1>
           <p class="hero-lead">
-            <strong>Dribble Master</strong> is a fast-paced 3D street basketball infinite runner from
-            <strong>Flying Fist Games</strong>. Carve through 9 themed courts, drain curbside hoops
-            to trigger <strong>ON FIRE</strong> streaks, unlock 7 physics-driven basketballs, and climb
-            global cross-platform leaderboards.
+            <strong>Flying Fist Games</strong> is a small independent studio creating original titles for mobile and
+            PC. From fast-paced action and combat to clever puzzles and platformers, every project is built around
+            focused design, responsive play, and straightforward, player-first principles.
           </p>
-
-          <div class="store-section" id="download">
-            <div class="store-badges">
-              <!-- STORE_BADGES:START -->
-              <div class="store-badge is-coming-soon" aria-disabled="true" title="App Store — Coming Soon"><span class="store-badge-pill">Coming Soon</span><svg class="store-badge-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.4-.59.68-1.11 1.79-.97 2.84 1.03.08 2.09-.52 2.72-1.3z"/></svg><span class="store-badge-text"><span class="store-badge-sub">Download on the</span><span class="store-badge-label">App Store</span></span></div>
-              <div class="store-badge is-coming-soon" aria-disabled="true" title="Google Play — Coming Soon"><span class="store-badge-pill">Coming Soon</span><svg class="store-badge-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .61-.92z"/><path fill="#4285F4" d="M17.229 8.564L13.793 12l3.436 3.436 3.879-2.208c.689-.393.689-1.063 0-1.456l-3.879-2.208z"/><path fill="#FBBC05" d="M3.61 1.814L13.793 12l3.436-3.436L4.918 1.564c-.47-.267-.976-.162-1.308.25z"/><path fill="#EA4335" d="M13.793 12L3.61 22.186c.332.412.838.517 1.308.25l12.311-7L13.793 12z"/></svg><span class="store-badge-text"><span class="store-badge-sub">GET IT ON</span><span class="store-badge-label">Google Play</span></span></div>
-              <!-- STORE_BADGES:END -->
-            </div>
-            <div class="smart-link-row">
-              <span>Universal download link:</span>
-              <a class="share-chip" data-smart-link href="https://flyingfistgames.com/get">
-                <span data-smart-link-label>flyingfistgames.com/get</span>
-              </a>
-              <button class="btn btn-secondary btn-sm" type="button" data-copy-text="https://flyingfistgames.com/get">Copy Link</button>
-            </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#games">Browse Our Games</a>
+            <a class="btn btn-secondary" href="/press">Studio Press Kit</a>
           </div>
-
           <div class="hero-meta">
-            <span>🏀 9 Courts &middot; 7 Themes</span>
-            <span>🔥 3-Make On Fire Multiplier</span>
-            <span>🚫 No Ads &middot; No Loot Boxes</span>
-            <span>🌍 6 Languages</span>
+            <span><svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="3" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21"/><line x1="3" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21" y2="12"/></svg> Focused, Handcrafted Design</span>
+            <span><svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/></svg> No Ads &middot; No Loot Boxes</span>
+            <span><svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg> Privacy by Default</span>
           </div>
         </div>
 
-        <div class="hero-visual">
-          <div class="phone-frame">
-            <img src="/assets/images/dribble-master-key-art.png" alt="Dribble Master key art by Flying Fist Games showing a neon-ringed basketball on a street court facing a glowing hoop" width="1080" height="1920" />
-            <div class="phone-caption">
-              <img src="/assets/images/dribble-master-icon-192.png" alt="" width="22" height="22" />
-              <span>Dribble Master &middot; iOS &amp; Android</span>
-            </div>
-          </div>
+        <div class="studio-emblem-panel">
+          <img src="/assets/images/flying-fist-logo-transparent.png" alt="Flying Fist Games official winged fist logo" width="1024" height="1024" />
         </div>
       </div>
     </section>
 
-    <section class="section" id="features">
+    <section class="section" id="games">
       <div class="container">
         <div class="section-header">
-          <p class="section-kicker">Gameplay &amp; Features</p>
-          <h2>Built for Pure Arcade Flow</h2>
-          <p>Tight one-hand touch controls, tactile Jolt Physics 3D ball handling, and fair direct unlocks—crafted so every run feels sharper than the last.</p>
+          <p class="section-kicker">Games Catalog</p>
+          <h2>Our Games</h2>
+          <p>Explore our debut release, <strong>Dribble Master</strong>, with new original titles on the workbench.</p>
+        </div>
+
+        <article class="game-spotlight" id="dribble-master">
+          <div>
+            <div class="eyebrow" style="margin-bottom: 0.75rem;">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>Debut Title &middot; v1.0.0 &middot; Coming Soon</span>
+            </div>
+            <img class="spotlight-logo" src="/assets/images/dribble-master-title-logo.png" alt="Dribble Master" width="1198" height="350" />
+            <p style="margin: 0 0 1rem; color: var(--text-muted); max-width: 56ch;">
+              A fast-paced 3D street basketball infinite runner for iOS and Android, built with Godot 4.7 and Jolt
+              Physics 3D. Dribble across themed street courts, drain curbside hoops to ignite <strong>ON FIRE</strong>
+              streaks, unlock physics-driven basketballs, and climb global leaderboards, with new seasonal courts and
+              gear arriving over time.
+            </p>
+            <div class="store-badges" style="margin: 1rem 0;">
+              <!-- STORE_BADGES:dribble-master:START -->
+              <div class="store-badge is-coming-soon" aria-disabled="true" title="App Store (Coming Soon)"><span class="store-badge-pill">Coming Soon</span><svg class="store-badge-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.4-.59.68-1.11 1.79-.97 2.84 1.03.08 2.09-.52 2.72-1.3z"/></svg><span class="store-badge-text"><span class="store-badge-sub">Download on the</span><span class="store-badge-label">App Store</span></span></div>
+              <div class="store-badge is-coming-soon" aria-disabled="true" title="Google Play (Coming Soon)"><span class="store-badge-pill">Coming Soon</span><svg class="store-badge-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .61-.92z"/><path fill="#4285F4" d="M17.229 8.564L13.793 12l3.436 3.436 3.879-2.208c.689-.393.689-1.063 0-1.456l-3.879-2.208z"/><path fill="#FBBC05" d="M3.61 1.814L13.793 12l3.436-3.436L4.918 1.564c-.47-.267-.976-.162-1.308.25z"/><path fill="#EA4335" d="M13.793 12L3.61 22.186c.332.412.838.517 1.308.25l12.311-7L13.793 12z"/></svg><span class="store-badge-text"><span class="store-badge-sub">GET IT ON</span><span class="store-badge-label">Google Play</span></span></div>
+              <!-- STORE_BADGES:dribble-master:END -->
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="/games/dribble-master">Explore Dribble Master &rarr;</a>
+              <a class="btn btn-secondary" data-smart-link="dribble-master" href="https://flyingfistgames.com/get/dribble-master">Download</a>
+              <button class="btn btn-secondary" type="button" data-share-title="Dribble Master" data-smart-copy="dribble-master" data-copy-text="https://flyingfistgames.com/get/dribble-master">Share</button>
+            </div>
+          </div>
+
+          <div class="spotlight-art">
+            <a href="/games/dribble-master" aria-label="View Dribble Master page">
+              <img src="/assets/images/dribble-master-key-art.png" alt="Dribble Master key art showing a glowing basketball on a street court" width="1080" height="1920" />
+            </a>
+          </div>
+        </article>
+
+        <div class="pipeline-card">
+          <div>
+            <p class="section-kicker" style="margin-bottom: 0.3rem;">On the Workbench</p>
+            <h3>More Worlds in the Works</h3>
+            <p>
+              <em>Dribble Master</em> is our first release. Future <strong>Flying Fist Games</strong> projects will
+              span new genres and ideas, each launched here with its own game page, press kit, and player support hub.
+            </p>
+          </div>
+          <a class="btn btn-secondary" href="/support">Send Feedback</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Studio Principles</p>
+          <h2>How We Build Games</h2>
+          <p>Whatever genre we tackle next, every Flying Fist Games release follows the same core standards.</p>
         </div>
 
         <div class="grid-3">
           <article class="card">
-            <div class="card-icon" aria-hidden="true">🕹️</div>
-            <h3>Dual Touch &amp; Keyboard Controls</h3>
-            <p>Switch anytime between <strong>Tap Mode</strong> and <strong>Swipe / Flick Mode</strong> on mobile, or steer with <code>A/D</code> &amp; shoot with <code>Space/W</code> on desktop. Includes an interactive 3-step tutorial.</p>
+            <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+            <h3>Focused Design That Hits Hard</h3>
+            <p>Built around strong core mechanics, responsive controls, and real replayability rather than filler or bloat.</p>
           </article>
 
           <article class="card">
-            <div class="card-icon" aria-hidden="true">🔥</div>
-            <h3>Curbside Hoops &amp; ON FIRE Streaks</h3>
-            <p>Flick upward in range to launch parabolic jump shots—Swish, Bank, Rim Clang, or Airball. Drain <strong>3 consecutive buckets</strong> to ignite <strong>ON FIRE</strong> with 3D ball flames, a <strong>1.5&times; point multiplier</strong>, and tempo-locked music stems.</p>
+            <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg></div>
+            <h3>Straightforward Ownership</h3>
+            <p>Fair, transparent unlocks with no third-party ad networks, energy timers, or randomized loot boxes.</p>
           </article>
 
           <article class="card">
-            <div class="card-icon" aria-hidden="true">🏙️</div>
-            <h3>9 Courses, 7 Visual Themes</h3>
-            <p>Race across purely cosmetic themed blacktops featuring unique skies, lighting, street hazards, and looping beats—plus a 1-per-day free trial on the Daily Featured Court.</p>
+            <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <h3>Privacy &amp; Creator Friendly</h3>
+            <p>Minimal, anonymous data practices by default, simple telemetry opt-outs, and open streaming permissions for creators.</p>
           </article>
-
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">🎨</div>
-            <h3>7-Ball Locker Room</h3>
-            <p>Play with balls that actually feel different, including a cone-smashing Heavy Bowling Ball, high-bounce Rubber Super-Ball, and floaty Giant Beach Ball. Unlock with Street Tokens or direct store items.</p>
-          </article>
-
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">🏆</div>
-            <h3>Leaderboards &amp; Cloud Sync</h3>
-            <p>Compete on All-Time &amp; Weekly Global Leaderboards (Score, Distance, Streak), chase 20 Achievements and 3 daily UTC challenges, and move your save with 8-character transfer codes.</p>
-          </article>
-
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">🔊</div>
-            <h3>Procedural Beats &amp; 6 Languages</h3>
-            <p>12 synthesized SFX, 7 looping theme beats with dynamic menu ducking, and full localization in English, Español, Português (BR), Français, Deutsch, and Italiano.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="showcase">
-      <div class="container grid-2">
-        <article class="card">
-          <p class="section-kicker">Courts Lineup</p>
-          <h3>4 Free Starter Courts &amp; 5 Season 1 Courts</h3>
-          <p>Every course is purely cosmetic with its own mood, obstacles, and soundtrack. Season 1 courts are available individually or in the Season 1 Court Bundle.</p>
-          <div class="pill-group" aria-label="Free starter courts">
-            <span class="pill is-free">Brooklyn Cage</span>
-            <span class="pill is-free">Neon Heights</span>
-            <span class="pill is-free">Rucker Underground</span>
-            <span class="pill is-free">Venice Sunset</span>
-          </div>
-          <div class="pill-group" aria-label="Season 1 premium courts">
-            <span class="pill is-season">Shibuya Skydeck</span>
-            <span class="pill is-season">Retro Fieldhouse</span>
-            <span class="pill is-season">Red Rock Run</span>
-            <span class="pill is-season">Frostbite Park</span>
-            <span class="pill is-season">Subway Viaduct</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <p class="section-kicker">Locker Room</p>
-          <h3>7 Distinct Basketballs</h3>
-          <p>Earn Street Tokens in-game or unlock Season 1 balls directly—no random crates, no energy timers, and full Restore Purchases support across iOS and Android.</p>
-          <div class="pill-group" aria-label="Basketball roster">
-            <span class="pill is-free">Classic Street</span>
-            <span class="pill is-season">Neon Cyber</span>
-            <span class="pill is-season">Golden Trophy</span>
-            <span class="pill is-season">Midnight Stealth</span>
-            <span class="pill is-season">Heavy Bowling Ball</span>
-            <span class="pill is-season">Rubber Super-Ball</span>
-            <span class="pill is-season">Giant Beach Ball</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="studio">
-      <div class="container">
-        <div class="studio-banner">
-          <div>
-            <p class="section-kicker">Flying Fist Games</p>
-            <h2>Independent Arcade Games, Built to Feel Crisp</h2>
-            <p>
-              Flying Fist Games is an indie game studio focused on responsive, high-replayability
-              3D arcade experiences with honest monetization and player-first privacy. Need help,
-              want to cover <em>Dribble Master</em>, or have feedback on a run?
-            </p>
-            <div class="btn-row">
-              <a class="btn btn-primary" href="/support">Player Support &amp; FAQ</a>
-              <a class="btn btn-secondary" href="/press">Open Press Kit</a>
-            </div>
-          </div>
-          <img class="studio-logo" src="/assets/images/flying-fist-logo-transparent.png" alt="Flying Fist Games official winged fist logo" width="1024" height="1024" />
         </div>
       </div>
     </section>
@@ -206,6 +165,7 @@
         <span><strong>&copy; 2026 Flying Fist Games</strong> &middot; <span data-site-domain>flyingfistgames.com</span></span>
       </div>
       <div class="footer-links">
+        <a href="/#games">Games</a>
         <a href="/privacy">Privacy Policy</a>
         <a href="/support">Support</a>
         <a href="/support#data-deletion">Data Deletion</a>

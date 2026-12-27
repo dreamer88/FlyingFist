@@ -10,19 +10,17 @@ export interface StoreEntry {
   sublabel?: string;
 }
 
-export interface SiteConfig {
-  studioName: string;
-  domain: string;
-  siteUrl: string;
-  supportEmail: string;
-  copyrightYear: number;
-  game: {
-    title: string;
-    version: string;
-    tagline: string;
-    androidPackageId: string;
-    iosBundleId: string;
-  };
+export interface GameConfig {
+  slug: string;
+  title: string;
+  version: string;
+  releaseStatus?: string;
+  genre?: string;
+  tagline: string;
+  pagePath?: string;
+  smartLinkPath?: string;
+  androidPackageId?: string;
+  iosBundleId?: string;
   stores: {
     googlePlay?: StoreEntry;
     appStore?: StoreEntry;
@@ -31,9 +29,21 @@ export interface SiteConfig {
   };
 }
 
+export interface SiteConfig {
+  studioName: string;
+  studioTagline?: string;
+  domain: string;
+  siteUrl: string;
+  supportEmail: string;
+  copyrightYear: number;
+  featuredGame: string;
+  games: Record<string, GameConfig>;
+}
+
 export interface RedirectDecision {
   location: string;
   platform: Platform;
+  gameSlug: string | null;
   targetStore: "appStore" | "googlePlay" | null;
 }
 
@@ -62,31 +72,59 @@ export function detectPlatform(requestUrl: string, userAgent: string): Platform 
   return "desktop";
 }
 
+function extractGameSlug(requestUrl: string, config: SiteConfig): string {
+  const parsed = new URL(requestUrl);
+  const pathMatch = parsed.pathname.match(/^\/get\/([^/]+)\/?$/i);
+  if (pathMatch && pathMatch[1]) {
+    return decodeURIComponent(pathMatch[1]).trim().toLowerCase();
+  }
+  const queryGame = parsed.searchParams.get("game")?.trim().toLowerCase();
+  if (queryGame) {
+    return queryGame;
+  }
+  return config.featuredGame;
+}
+
 export function resolveSmartRedirect(
   requestUrl: string,
   userAgent: string,
   config: SiteConfig = siteConfig
 ): RedirectDecision {
   const platform = detectPlatform(requestUrl, userAgent);
-  const fallbackLocation = new URL("/#download", requestUrl).toString();
+  const requestedSlug = extractGameSlug(requestUrl, config);
+  const game = config.games[requestedSlug];
+
+  if (!game) {
+    return {
+      location: new URL("/#games", requestUrl).toString(),
+      platform,
+      gameSlug: null,
+      targetStore: null,
+    };
+  }
+
+  const pagePath = game.pagePath || `/games/${requestedSlug}`;
+  const fallbackLocation = new URL(`${pagePath}#download`, requestUrl).toString();
 
   if (platform === "ios") {
-    const appStore = config.stores.appStore;
+    const appStore = game.stores.appStore;
     if (appStore?.status === "live" && isValidLiveStoreUrl(appStore.url)) {
       return {
         location: appStore.url,
         platform,
+        gameSlug: requestedSlug,
         targetStore: "appStore",
       };
     }
   }
 
   if (platform === "android") {
-    const googlePlay = config.stores.googlePlay;
+    const googlePlay = game.stores.googlePlay;
     if (googlePlay?.status === "live" && isValidLiveStoreUrl(googlePlay.url)) {
       return {
         location: googlePlay.url,
         platform,
+        gameSlug: requestedSlug,
         targetStore: "googlePlay",
       };
     }
@@ -95,6 +133,7 @@ export function resolveSmartRedirect(
   return {
     location: fallbackLocation,
     platform,
+    gameSlug: requestedSlug,
     targetStore: null,
   };
 }
@@ -106,7 +145,7 @@ export default {
 
     if (
       (request.method === "GET" || request.method === "HEAD") &&
-      (pathname === "/get" || pathname === "/get/")
+      (pathname === "/get" || pathname.startsWith("/get/"))
     ) {
       const userAgent = request.headers.get("User-Agent") ?? "";
       const decision = resolveSmartRedirect(request.url, userAgent, siteConfig);
@@ -115,6 +154,7 @@ export default {
         JSON.stringify({
           message: "smart_redirect",
           platform: decision.platform,
+          gameSlug: decision.gameSlug,
           targetStore: decision.targetStore,
           location: decision.location,
         })
@@ -132,16 +172,24 @@ export default {
     }
 
     if (request.method === "GET" && pathname === "/health") {
+      const gamesSummary = Object.fromEntries(
+        Object.entries(siteConfig.games).map(([slug, game]) => [
+          slug,
+          {
+            title: game.title,
+            googlePlay: game.stores.googlePlay?.status ?? "hidden",
+            appStore: game.stores.appStore?.status ?? "hidden",
+          },
+        ])
+      );
+
       return new Response(
         JSON.stringify({
           ok: true,
           studio: siteConfig.studioName,
           domain: siteConfig.domain,
-          game: siteConfig.game.title,
-          stores: {
-            googlePlay: siteConfig.stores.googlePlay?.status ?? "hidden",
-            appStore: siteConfig.stores.appStore?.status ?? "hidden",
-          },
+          featuredGame: siteConfig.featuredGame,
+          games: gamesSummary,
         }),
         {
           status: 200,
